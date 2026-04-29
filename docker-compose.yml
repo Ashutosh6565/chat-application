@@ -1,0 +1,75 @@
+services:
+  mongo:
+    image: mongo:7
+    container_name: chat-mongo
+    restart: unless-stopped
+    ports:
+      - "27017:27017"
+    environment:
+      MONGO_INITDB_ROOT_USERNAME: admin
+      MONGO_INITDB_ROOT_PASSWORD: secret123
+      MONGO_INITDB_DATABASE: chat-websocket-app
+    volumes:
+      - mongo_data:/data/db
+
+  postgres:
+    image: postgres:16
+    container_name: chat-postgres
+    restart: unless-stopped
+    ports:
+      - "5432:5432"
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres123
+      POSTGRES_DB: chat_audit
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+
+  redis:
+    image: redis:7-alpine
+    container_name: chat-redis
+    restart: unless-stopped
+    ports:
+      - "6379:6379"
+    volumes:
+      - exports_data:/shared/exports
+
+  backend:
+    build:
+      context: ./backend
+    container_name: chat-backend
+    restart: unless-stopped
+    depends_on:
+      - mongo
+      - postgres
+    ports:
+      - "3000:3000"
+    environment:
+      PORT: 3000
+      APP_NAME: "chat backend docker"
+      MONGODB_URI: mongodb://admin:secret123@mongo:27017/chat-websocket-app?authSource=admin
+      DATABASE_URL: postgresql://postgres:postgres123@postgres:5432/chat_audit?schema=public
+      CHAT_FILES_DIR: /app/data/chat-files
+    volumes:
+      - chat_files_data:/app/data/chat-files
+
+  frontend:
+    build:
+      context: ./frontend
+      args:
+        VITE_SOCKET_URL: http://localhost:3000
+        VITE_API_URL: http://localhost:3000
+        VITE_APP_TITLE: chat application
+    container_name: "chat-frontend"
+    restart: unless-stopped
+    depends_on:
+      - backend
+    ports:
+      - "8080:80"
+
+volumes:
+  mongo_data:
+  postgres_data:
+  exports_data:
+  imports_data:
+  chat_files_data:

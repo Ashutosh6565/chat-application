@@ -1,0 +1,488 @@
+:root {
+  color: #182226;
+  background:
+    radial-gradient(circle at top left, rgba(255, 192, 126, 0.38), transparent 28%),
+    radial-gradient(circle at right center, rgba(73, 170, 156, 0.2), transparent 24%),
+    linear-gradient(135deg, #f7f1e6 0%, #edf4f1 45%, #e7eef4 100%);
+  font-family: "Trebuchet MS", "Segoe UI", sans-serif;
+  line-height: 1.5;
+  font-weight: 400;
+  text-rendering: optimizeLegibility;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  min-height: 100%;
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+}
+
+button,
+input {
+  font: inherit;
+}
+
+button {
+  border: 0;
+  cursor: pointer;
+}
+
+button:disabled {
+  cursor: not-allowed;
+  opacity: 0.55;
+}
+
+.app-shell {
+  display: grid;
+  gap: 24px;
+  margin: 0 auto;
+  max-width: 1480px;
+  min-height: 100vh;
+  padding: 24px;
+}
+
+.hero-panel {
+  display: grid;
+  gap: 20px;
+  grid-template-columns: minmax(0, 1.2fr) minmax(320px, 430px);
+}
+
+.hero-copy,
+.join-card,
+.presence-panel,
+.chat-panel {
+  backdrop-filter: blur(22px);
+  background: rgba(255, 255, 255, 0.72);
+  border: 1px solid rgba(24, 34, 38, 0.08);
+  border-radius: 28px;
+  box-shadow: 0 22px 50px rgba(49, 62, 70, 0.12);
+}
+
+.hero-copy {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  min-height: 280px;
+  overflow: hidden;
+  padding: 36px;
+  position: relative;
+}
+
+.hero-copy::after {
+  background: linear-gradient(135deg, rgba(18, 121, 112, 0.18), rgba(255, 184, 91, 0.16));
+  border-radius: 999px;
+  content: "";
+  height: 220px;
+  position: absolute;
+  right: -40px;
+  top: -60px;
+  width: 220px;
+}
+
+.brand-pill,
+.status-chip,
+.room-chip,
+.presence-counter {
+  align-items: center;
+  display: inline-flex;
+  gap: 8px;
+}
+
+.brand-pill {
+  background: rgba(24, 122, 112, 0.12);
+  border: 1px solid rgba(24, 122, 112, 0.14);
+  border-radius: 999px;
+  color: #12695f;
+  font-size: 0.9rem;
+  font-weight: 700;
+  padding: 8px 14px;
+  width: fit-content;
+}
+
+.hero-copy h1,
+.join-card h2,
+.presence-panel h2,
+.chat-header h2 {
+  font-family: Georgia, "Times New Roman", serif;
+  line-height: 1.08;
+  margin: 0;
+}
+
+.hero-copy h1 {
+  font-size: clamp(2.1rem, 4vw, 4.25rem);
+  margin-top: 18px;
+  max-width: 11ch;
+}
+
+.hero-copy p,
+.join-card label,
+.member-card p,
+.session-user p,
+.empty-card p {
+  color: #5b6a71;
+}
+
+.hero-copy p {
+  font-size: 1.02rem;
+  margin: 16px 0 0;
+  max-width: 54ch;
+}
+
+.join-card,
+.presence-panel,
+.chat-panel {
+  display: flex;
+  flex-direction: column;
+}
+
+.join-card {
+  gap: 18px;
+  padding: 28px;
+}
+
+.join-header,
+.presence-header,
+.chat-header,
+.message-meta,
+.member-card,
+.session-user,
+.composer,
+.upload-strip {
+  align-items: center;
+  display: flex;
+}
+
+.join-header,
+.presence-header,
+.chat-header {
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.section-kicker {
+  color: #7a878d;
+  font-size: 0.76rem;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  margin: 0 0 6px;
+  text-transform: uppercase;
+}
+
+.status-chip {
+  border-radius: 999px;
+  font-size: 0.9rem;
+  font-weight: 700;
+  padding: 8px 12px;
+}
+
+.status-chip.online {
+  background: rgba(52, 168, 123, 0.14);
+  color: #17744d;
+}
+
+.status-chip.offline {
+  background: rgba(209, 89, 89, 0.12);
+  color: #b14949;
+}
+
+.join-card label {
+  display: grid;
+  font-size: 0.92rem;
+  font-weight: 700;
+  gap: 8px;
+}
+
+.join-card input,
+.composer input,
+.upload-strip input {
+  background: rgba(248, 250, 252, 0.9);
+  border: 1px solid rgba(53, 73, 79, 0.14);
+  border-radius: 18px;
+  color: #182226;
+  min-height: 52px;
+  outline: none;
+  padding: 0 16px;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.join-card input:focus,
+.composer input:focus,
+.upload-strip input:focus {
+  border-color: #1a8a7f;
+  box-shadow: 0 0 0 4px rgba(26, 138, 127, 0.12);
+}
+
+.suggested-room-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.room-chip {
+  background: rgba(24, 34, 38, 0.06);
+  border-radius: 999px;
+  color: #314047;
+  font-size: 0.9rem;
+  font-weight: 700;
+  padding: 10px 14px;
+}
+
+.room-chip.active {
+  background: #1a8a7f;
+  color: #f7fffd;
+}
+
+.primary-button,
+.secondary-button {
+  align-items: center;
+  border-radius: 18px;
+  color: #ffffff;
+  display: inline-flex;
+  font-weight: 800;
+  gap: 10px;
+  justify-content: center;
+  min-height: 52px;
+  padding: 0 18px;
+}
+
+.primary-button {
+  background: linear-gradient(135deg, #15786f 0%, #d9923b 100%);
+}
+
+.secondary-button {
+  background: rgba(24, 138, 127, 0.78);
+}
+
+.chat-shell {
+  display: grid;
+  gap: 24px;
+  grid-template-columns: minmax(280px, 330px) minmax(0, 1fr);
+  min-height: 620px;
+}
+
+.presence-panel {
+  padding: 24px;
+}
+
+.presence-counter {
+  background: rgba(24, 138, 127, 0.12);
+  border-radius: 999px;
+  color: #146f67;
+  font-size: 0.92rem;
+  font-weight: 800;
+  padding: 9px 12px;
+}
+
+.presence-list {
+  display: grid;
+  gap: 12px;
+  margin-top: 18px;
+}
+
+.member-card,
+.empty-card {
+  background: rgba(248, 250, 252, 0.82);
+  border: 1px solid rgba(53, 73, 79, 0.08);
+  border-radius: 22px;
+  gap: 14px;
+  padding: 14px;
+}
+
+.member-card strong,
+.message-meta strong,
+.session-user strong {
+  display: block;
+}
+
+.member-card p,
+.session-user p,
+.empty-card p {
+  font-size: 0.92rem;
+  margin: 2px 0 0;
+}
+
+.member-avatar {
+  align-items: center;
+  background: linear-gradient(135deg, #f5c169 0%, #d98346 100%);
+  border-radius: 18px;
+  color: #ffffff;
+  display: inline-flex;
+  flex: 0 0 46px;
+  font-size: 1rem;
+  font-weight: 900;
+  height: 46px;
+  justify-content: center;
+  width: 46px;
+}
+
+.member-avatar.small {
+  border-radius: 14px;
+  flex-basis: 38px;
+  height: 38px;
+  width: 38px;
+}
+
+.chat-panel {
+  min-width: 0;
+  padding: 24px;
+}
+
+.chat-header {
+  border-bottom: 1px solid rgba(24, 34, 38, 0.08);
+  padding-bottom: 18px;
+}
+
+.session-user {
+  background: rgba(24, 138, 127, 0.08);
+  border-radius: 18px;
+  gap: 12px;
+  padding: 10px 12px;
+}
+
+.message-list {
+  display: grid;
+  gap: 14px;
+  margin-top: 18px;
+  min-height: 0;
+  overflow-y: auto;
+  padding-right: 4px;
+}
+
+.message-card {
+  background: rgba(255, 255, 255, 0.92);
+  border: 1px solid rgba(53, 73, 79, 0.08);
+  border-radius: 22px 22px 22px 8px;
+  max-width: min(680px, 82%);
+  padding: 14px 16px;
+}
+
+.message-card.mine {
+  background: linear-gradient(135deg, rgba(26, 138, 127, 0.13), rgba(255, 184, 91, 0.16));
+  border-radius: 22px 22px 8px 22px;
+  justify-self: end;
+}
+
+.message-card.system {
+  background: transparent;
+  border: 0;
+  color: #738188;
+  justify-self: center;
+  max-width: 100%;
+  padding: 4px 6px;
+  text-align: center;
+}
+
+.message-card p {
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+
+.message-meta {
+  color: #607178;
+  font-size: 0.8rem;
+  font-weight: 700;
+  justify-content: space-between;
+  margin-bottom: 8px;
+}
+
+.file-link {
+  align-items: center;
+  background: rgba(24, 138, 127, 0.1);
+  border-radius: 999px;
+  color: #12695f;
+  display: inline-flex;
+  gap: 8px;
+  margin-top: 10px;
+  padding: 8px 12px;
+  text-decoration: none;
+}
+
+.typing-bar {
+  color: #607178;
+  font-size: 0.92rem;
+  min-height: 28px;
+  padding: 10px 2px 0;
+}
+
+.upload-strip {
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 8px;
+}
+
+.upload-hint {
+  color: #607178;
+  font-size: 0.9rem;
+}
+
+.composer {
+  gap: 12px;
+  margin-top: 8px;
+}
+
+.composer input {
+  flex: 1;
+}
+
+.empty-card {
+  align-items: center;
+  display: grid;
+  justify-items: center;
+  min-height: 120px;
+  text-align: center;
+}
+
+.empty-card.large {
+  min-height: 280px;
+}
+
+@media (max-width: 1100px) {
+  .hero-panel,
+  .chat-shell {
+    grid-template-columns: 1fr;
+  }
+
+  .presence-panel {
+    order: 2;
+  }
+}
+
+@media (max-width: 720px) {
+  .app-shell {
+    padding: 14px;
+  }
+
+  .hero-copy,
+  .join-card,
+  .presence-panel,
+  .chat-panel {
+    border-radius: 22px;
+    padding: 20px;
+  }
+
+  .join-header,
+  .presence-header,
+  .chat-header,
+  .composer,
+  .upload-strip {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .message-card {
+    max-width: 94%;
+  }
+
+  .primary-button,
+  .secondary-button {
+    width: 100%;
+  }
+}

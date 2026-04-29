@@ -1,0 +1,53 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model AuditLog {
+  id         Int        @id @default(autoincrement())
+  userId     String?
+  source     String
+  action     String
+  eventType  String
+  details    Json?
+  createdAt  DateTime   @default(now())
+  errors     ErrorLog[]
+}
+
+enum FileExportStatus {
+  QUEUED
+  PROCESSING
+  READY
+  FAILED
+}
+
+model FileExport {
+  id           Int              @id @default(autoincrement())
+  userId       String
+  exportType   String
+  fileName     String?
+  filePath     String?
+  status       FileExportStatus @default(QUEUED)
+  requestedAt  DateTime         @default(now())
+  completedAt  DateTime?
+  errorMessage String?
+}
+
+model ErrorLog {
+  id          Int      @id @default(autoincrement())
+  auditLogId  Int
+  blockName   String
+  errorName   String
+  errorMessage String
+  stack       String?
+  details     Json?
+  createdAt   DateTime @default(now())
+
+  auditLog AuditLog @relation(fields: [auditLogId], references: [id], onDelete: Cascade)
+
+  @@index([auditLogId])
+}
